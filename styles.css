@@ -47,25 +47,3 @@
 .lead-row-actions{display:flex;align-items:center;gap:12px}
 .danger-text{color:#d98282}
 .lead-form button:disabled{opacity:.6;cursor:wait}
-
-/* Parcerias recorrentes */
-.dashboard-shows-panel{margin-top:14px}.dashboard-shows{display:grid;gap:10px}
-.dashboard-show-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.dashboard-show-item:last-child{border-bottom:0}
-.dashboard-show-item strong,.dashboard-show-item small{display:block}.dashboard-show-item small{margin-top:4px;color:var(--muted);font-size:11px}.dashboard-show-item b{color:var(--gold2);white-space:nowrap}
-.partnership-stats .stat-card strong{font-size:25px}.partnership-stats .stat-card:nth-child(2) strong{font-size:20px}
-.partnership-list{display:grid;gap:14px}.partnership-card{padding:20px}.partnership-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.partnership-card-header h3{font:600 20px 'Playfair Display',serif;margin:8px 0 3px}.partnership-card-header p{margin:0;color:var(--muted);font-size:12px}
-.partnership-value{text-align:right}.partnership-value strong{display:block;color:var(--gold2);font-size:18px}.partnership-value small{color:var(--muted);font-size:10px}
-.partnership-status,.event-status{display:inline-block;border-radius:30px;padding:4px 9px;font-size:9px;font-weight:700;letter-spacing:.3px;background:#34323a;color:#d5d0c7}
-.partnership-status.ativa{background:#1f3b30;color:#9ce0bb}.partnership-status.pausada{background:#44351f;color:#f0cf86}.partnership-status.encerrada{background:#3b3030;color:#d6a5a5}
-.partnership-facts{display:flex;flex-wrap:wrap;gap:12px 24px;margin:17px 0;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px}.partnership-facts b{color:var(--text);font-weight:600}
-.partnership-notes{margin:0 0 12px;color:#c6c0b8;font-size:11px;white-space:pre-wrap}.partnership-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 15px}
-.partnership-state-control{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px}.partnership-state-control select{padding:7px 10px;width:auto;min-width:120px}
-.partnership-agenda{border-top:1px solid var(--line);padding-top:13px;margin-top:12px}.partnership-agenda h4{font-size:11px;letter-spacing:.5px;margin:0 0 7px;color:#e5d7bb}
-.partnership-event-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #2a2930}.partnership-event-row:last-child{border-bottom:0}.partnership-event-row>div:first-child{flex:1;min-width:120px}
-.partnership-event-row strong,.partnership-event-row small{display:block}.partnership-event-row strong{font-size:11px}.partnership-event-row small{font-size:10px;color:var(--muted);margin-top:3px}
-.event-status.done{color:#9ce0bb;background:#1f3b30}.event-status.cancelled{color:#d6a5a5;background:#3b3030}.event-actions{display:flex;gap:9px;white-space:nowrap}.event-actions .text-button{font-size:10px}
-.partnership-empty{padding:32px}.partnership-modal-panel{width:min(100%,650px)}.partnership-form{display:grid;gap:13px;padding-top:17px}
-.partnership-form label{display:grid;gap:7px;color:#c9c5bf;font-size:11px;font-weight:600}.partnership-form input,.partnership-form select,.partnership-form textarea{width:100%}.partnership-form textarea{resize:vertical}
-.partnership-modal-note{color:var(--muted);font-size:10px;line-height:1.5;margin:14px 0 0}
-@media(max-width:700px){.partnership-card{padding:14px}.partnership-card-header{flex-direction:column}.partnership-value{text-align:left}.partnership-facts{display:grid;gap:9px}.partnership-toolbar{align-items:flex-start;flex-direction:column}.partnership-event-row{align-items:flex-start;flex-wrap:wrap}.event-actions{width:100%;padding-left:0}.partnership-stats .stat-card strong{font-size:20px}}
