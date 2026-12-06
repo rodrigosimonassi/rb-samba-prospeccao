@@ -178,7 +178,7 @@ $("#saveFollowUpBtn").addEventListener("click",async()=>{try{await saveFollowUp(
 $("#closeInteractionModal").addEventListener("click",closeHistory);
 $("#interactionModal").addEventListener("click",event=>{if(event.target.dataset.close==="true")closeHistory();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("#interactionModal").hidden)closeHistory();});
-$("[data-view]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.view==="prospecting"){startNewLead();}else{navigate(b.dataset.view);}}));$("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.go==="prospecting"){startNewLead();}else{navigate(b.dataset.go);}}));
+$$("[data-view]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.view==="prospecting"){startNewLead();}else{navigate(b.dataset.view);}}));$("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.go==="prospecting"){startNewLead();}else{navigate(b.dataset.go);}}));
 $("#signOutBtn").addEventListener("click",async()=>{await supabaseClient.auth.signOut();currentUser=null;leads=[];showAuth(true);});
 const {data:{session}}=await supabaseClient.auth.getSession();if(session){currentUser=session.user;await afterLogin();}else showAuth(true);
 supabaseClient.auth.onAuthStateChange(async(_event,session)=>{if(session&&!currentUser){currentUser=session.user;await afterLogin();}else if(!session){currentUser=null;leads=[];showAuth(true);}});
