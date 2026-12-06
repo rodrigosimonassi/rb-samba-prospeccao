@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>R.B Samba | Central de Prospecção</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">RB</div>
+        <div><strong>R.B SAMBA</strong><small>CENTRAL COMERCIAL</small></div>
+      </div>
+      <div class="workspace-label">ÁREA DE TRABALHO</div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Visão geral</button>
+        <button class="nav-item" data-view="leads"><span>◎</span> Contratantes <b id="navLeadCount">0</b></button>
+        <button class="nav-item" data-view="pipeline"><span>⇢</span> Negociações</button>
+        <button class="nav-item" data-view="prospecting"><span>⌕</span> Nova prospecção</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection"><i></i><span>Modo demonstração</span></div>
+        <small>Etapa 1 · Protótipo local</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">QUINTA-FEIRA, 03 DE DEZEMBRO DE 2026</span><h1 id="pageTitle">Visão geral</h1></div>
+        <div class="top-actions"><span class="avatar">RB</span><div><strong>R.B Samba</strong><small>Administrador</small></div></div>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="welcome-row">
+          <div><h2>Vamos fechar os próximos shows.</h2><p>Organize oportunidades e mantenha cada negociação em movimento.</p></div>
+          <button class="primary" data-go="prospecting">＋ Adicionar contratante</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>CONTATOS CADASTRADOS</span><strong id="statLeads">0</strong><small>Na sua carteira comercial</small></article>
+          <article class="stat-card"><span>EM NEGOCIAÇÃO</span><strong id="statNegotiation">0</strong><small>Oportunidades em andamento</small></article>
+          <article class="stat-card"><span>PROPOSTAS ENVIADAS</span><strong id="statProposal">0</strong><small>Aguardando retorno</small></article>
+          <article class="stat-card highlight"><span>SHOWS FECHADOS</span><strong id="statWon">0</strong><small>Contratações confirmadas</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h3>Funil comercial</h3><p>Acompanhe a evolução dos contatos</p></div><button class="text-button" data-go="pipeline">Ver negociações →</button></div>
+            <div id="funnel" class="funnel"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h3>Próximos acompanhamentos</h3><p>Contatos que merecem atenção</p></div></div>
+            <div id="followups" class="followups empty-state">Nenhum acompanhamento pendente.</div>
+          </article>
+        </div>
+        <article class="panel recent-panel">
+          <div class="panel-heading"><div><h3>Contratantes recentes</h3><p>Últimos registros adicionados</p></div><button class="text-button" data-go="leads">Ver todos →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ESTABELECIMENTO</th><th>CIDADE</th><th>PERFIL</th><th>ETAPA</th><th>CONTATO</th></tr></thead><tbody id="recentTable"><tr><td colspan="5" class="empty-cell">Ainda não há contratantes cadastrados.</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <section id="leadsView" class="view">
+        <div class="section-toolbar"><div><h2>Carteira de contratantes</h2><p>Todos os estabelecimentos e produtores cadastrados.</p></div><button class="primary" data-go="prospecting">＋ Novo contratante</button></div>
+        <div class="panel"><div class="filters"><input id="leadSearch" placeholder="Buscar por nome, cidade ou responsável…"><select id="stageFilter"><option value="">Todas as etapas</option><option>Encontrado</option><option>Contato identificado</option><option>Abordagem realizada</option><option>Em negociação</option><option>Proposta enviada</option><option>Show fechado</option><option>Sem interesse</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>ESTABELECIMENTO</th><th>CIDADE</th><th>PERFIL</th><th>ETAPA</th><th>WHATSAPP / INSTAGRAM</th><th></th></tr></thead><tbody id="leadsTable"><tr><td colspan="6" class="empty-cell">Sua carteira está vazia. Cadastre o primeiro contratante.</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="pipelineView" class="view">
+        <div class="section-toolbar"><div><h2>Negociações</h2><p>Visualize em que ponto está cada oportunidade.</p></div></div>
+        <div id="pipelineBoard" class="pipeline-board"></div>
+      </section>
+
+      <section id="prospectingView" class="view">
+        <div class="section-toolbar"><div><h2>Novo contratante</h2><p>Registre uma oportunidade encontrada para o R.B Samba.</p></div></div>
+        <div class="form-layout">
+          <form id="leadForm" class="panel lead-form">
+            <div class="form-section-title">INFORMAÇÕES DO ESTABELECIMENTO</div>
+            <label>Nome do estabelecimento / produtor *<input name="name" required placeholder="Ex.: Bar do Samba"></label>
+            <div class="form-row"><label>Cidade *<input name="city" required placeholder="Santo André"></label><label>Estado<input name="state" value="SP" maxlength="2"></label></div>
+            <div class="form-row"><label>Tipo de contratante<select name="type"><option>Bar / Restaurante</option><option>Casa de shows</option><option>Produtor de eventos</option><option>Prefeitura / Cultura</option><option>Evento corporativo</option><option>Festival</option><option>Outro</option></select></label><label>Potencial<select name="potential"><option>Alto</option><option selected>Médio</option><option>Baixo</option></select></label></div>
+            <div class="form-section-title">PESSOA E CANAIS DE CONTATO</div>
+            <label>Nome do responsável<input name="contact" placeholder="Nome do contratante"></label>
+            <div class="form-row"><label>WhatsApp / telefone<input name="phone" placeholder="(11) 99999-9999"></label><label>Instagram<input name="instagram" placeholder="@perfil"></label></div>
+            <label>Site / link<input name="website" type="url" placeholder="https://"></label>
+            <div class="form-section-title">ACOMPANHAMENTO</div>
+            <label>Etapa atual<select name="stage"><option>Encontrado</option><option>Contato identificado</option><option>Abordagem realizada</option><option>Em negociação</option><option>Proposta enviada</option><option>Show fechado</option><option>Sem interesse</option></select></label>
+            <label>Observações<textarea name="notes" rows="3" placeholder="Como encontrou, estilo da casa, melhor horário para contato…"></textarea></label>
+            <div class="form-actions"><button type="reset" class="secondary">Limpar</button><button class="primary" type="submit">Salvar contratante</button></div>
+          </form>
+          <aside class="helper-card"><div class="helper-icon">✦</div><h3>Uma boa oportunidade começa com contexto.</h3><p>Registre detalhes úteis para que a abordagem seja pessoal e relevante.</p><ul><li>Confira se o local recebe samba ou música ao vivo.</li><li>Identifique quem decide a contratação.</li><li>Evite duplicar contatos já cadastrados.</li><li>Registre a data do próximo acompanhamento.</li></ul><div class="notice">A pesquisa automática e os envios serão conectados nas próximas etapas. Nesta versão, os dados ficam salvos neste navegador.</div></aside>
+        </div>
+      </section>
+      <footer>R.B Samba · Central de Prospecção <span>Construído para organizar oportunidades e fechar shows.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
