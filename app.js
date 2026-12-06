@@ -13,6 +13,7 @@ let currentUser = null;
 let busy = false;
 let activeLeadId = null;
 let interactions = [];
+let editingLeadId = null;
 
 const esc = (v="") => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(msg){const t=$("#toast"); if(!t)return; t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
@@ -26,6 +27,51 @@ function mapFromDb(row){return {id:row.id,name:row.name,city:row.city,state:row.
 function mapToDb(x){return {name:x.name,city:x.city,state:x.state||"SP",type:x.type||"Bar / Restaurante",potential:x.potential||"Médio",contact_name:x.contact||null,phone:x.phone||null,instagram:x.instagram||null,website:x.website||null,stage:x.stage||"Encontrado",notes:x.notes||null,next_follow_up_at:toIsoOrNull(x.nextFollowUpAt)};}
 async function loadLeads(){const {data,error}=await supabaseClient.from("leads").select("*").order("created_at",{ascending:true});if(error)throw error;leads=(data||[]).map(mapFromDb);render();}
 async function saveLead(data){const {data:row,error}=await supabaseClient.from("leads").insert({...mapToDb(data),user_id:currentUser.id}).select().single();if(error)throw error;leads.push(mapFromDb(row));render();}
+async function updateLeadRecord(id,data){
+const payload={...mapToDb(data),updated_at:new Date().toISOString()};
+const {data:row,error}=await supabaseClient.from("leads").update(payload).eq("id",id).eq("user_id",currentUser.id).select().single();
+if(error)throw error;
+if(!row)throw new Error("O contratante não foi encontrado ou você não tem permissão para editá-lo.");
+const index=leads.findIndex(item=>item.id===id);
+if(index>=0)leads[index]=mapFromDb(row);
+render();
+}
+function setLeadFormMode(editing){
+$("#prospectingHeading").textContent=editing?"Editar contratante":"Novo contratante";
+$("#prospectingDescription").textContent=editing?"Atualize os dados do estabelecimento e salve as alterações.":"Registre uma oportunidade encontrada para o R.B Samba.";
+$("#pageTitle").textContent=editing?"Editar contratante":"Nova prospecção";
+$("#leadSubmitBtn").textContent=editing?"Salvar alterações":"Salvar contratante";
+$("#leadResetBtn").hidden=editing;
+$("#leadCancelEditBtn").hidden=!editing;
+}
+function startNewLead(){
+editingLeadId=null;
+$("#leadForm").reset();
+setLeadFormMode(false);
+navigate("prospecting");
+}
+function beginEditLead(id){
+const lead=leads.find(item=>item.id===id);
+if(!lead){toast("Contratante não encontrado.");return;}
+editingLeadId=id;
+const form=$("#leadForm");
+const values={
+name:lead.name,city:lead.city,state:lead.state||"SP",type:lead.type||"Bar / Restaurante",
+potential:lead.potential||"Médio",contact:lead.contact||"",phone:lead.phone||"",
+instagram:lead.instagram||"",website:lead.website||"",stage:lead.stage||"Encontrado",
+nextFollowUpAt:toDateTimeLocal(lead.nextFollowUpAt),notes:lead.notes||""
+};
+Object.entries(values).forEach(([name,value])=>{const field=form.elements.namedItem(name);if(field)field.value=value;});
+navigate("prospecting");
+setLeadFormMode(true);
+}
+function cancelLeadEdit(){
+editingLeadId=null;
+$("#leadForm").reset();
+setLeadFormMode(false);
+navigate("leads");
+toast("Edição cancelada.");
+}
 async function updateLead(id,patch){const {error}=await supabaseClient.from("leads").update(patch).eq("id",id);if(error)throw error;const item=leads.find(x=>x.id===id);if(item)Object.assign(item,patch);render();}
 async function deleteLead(id){const {error}=await supabaseClient.from("leads").delete().eq("id",id);if(error)throw error;leads=leads.filter(x=>x.id!==id);render();}
 function navigate(view){$$(".view").forEach(x=>x.classList.remove("active"));$("#"+view+"View").classList.add("active");$$(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("#pageTitle").textContent=({dashboard:"Visão geral",leads:"Contratantes",pipeline:"Negociações",prospecting:"Novo contratante"})[view];if(view==="leads")renderLeads();if(view==="pipeline")renderPipeline();window.scrollTo(0,0)}
@@ -48,8 +94,9 @@ function rowHtml(x){return `<tr><td><strong>${esc(x.name)}</strong></td><td>${es
 function renderLeads(){
 const q=($("#leadSearch").value||"").toLowerCase(),stage=$("#stageFilter").value;
 const rows=leads.filter(x=>(!stage||x.stage===stage)&&[x.name,x.city,x.contact,x.instagram].join(" ").toLowerCase().includes(q));
-$("#leadsTable").innerHTML=rows.length?rows.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.city)}, ${esc(x.state||"")}</td><td>${esc(x.type)}</td><td><select aria-label="Etapa de ${esc(x.name)}" data-stage-id="${x.id}">${stages.map(s=>`<option ${s===x.stage?"selected":""}>${esc(s)}</option>`).join("")}</select></td><td>${x.phone?`<a href="https://wa.me/${x.phone.replace(/\\D/g,"")}" target="_blank" rel="noopener">${esc(x.phone)}</a>`:"—"} ${x.instagram?`<a href="https://instagram.com/${esc(x.instagram.replace("@",""))}" target="_blank" rel="noopener">${esc(x.instagram)}</a>`:""}</td><td><button class="text-button" data-history="${x.id}">Histórico</button></td><td><button class="text-button" data-delete="${x.id}">Excluir</button></td></tr>`).join(""):'<tr><td colspan="7" class="empty-cell">Nenhum resultado encontrado.</td></tr>';
+$("#leadsTable").innerHTML=rows.length?rows.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.city)}, ${esc(x.state||"")}</td><td>${esc(x.type)}</td><td><select aria-label="Etapa de ${esc(x.name)}" data-stage-id="${x.id}">${stages.map(s=>`<option ${s===x.stage?"selected":""}>${esc(s)}</option>`).join("")}</select></td><td>${x.phone?`<a href="https://wa.me/${x.phone.replace(/\\D/g,"")}" target="_blank" rel="noopener">${esc(x.phone)}</a>`:"—"} ${x.instagram?`<a href="https://instagram.com/${esc(x.instagram.replace("@",""))}" target="_blank" rel="noopener">${esc(x.instagram)}</a>`:""}</td><td><button class="text-button" data-history="${x.id}">Histórico</button></td><td><div class="lead-row-actions"><button class="text-button" data-edit="${x.id}">Editar</button><button class="text-button danger-text" data-delete="${x.id}">Excluir</button></div></td></tr>`).join(""):'<tr><td colspan="7" class="empty-cell">Nenhum resultado encontrado.</td></tr>';
 $$("[data-stage-id]").forEach(el=>el.addEventListener("change",async()=>{try{await updateLead(el.dataset.stageId,{stage:el.value});toast("Etapa atualizada.");}catch(e){toast("Não foi possível atualizar: "+e.message);renderLeads();}}));
+$$("[data-edit]").forEach(el=>el.addEventListener("click",()=>beginEditLead(el.dataset.edit)));
 $$("[data-delete]").forEach(el=>el.addEventListener("click",async()=>{if(confirm("Excluir este contratante?")){try{await deleteLead(el.dataset.delete);renderLeads();toast("Contratante excluído.");}catch(e){toast("Erro ao excluir: "+e.message);}}}));
 $$("[data-history]").forEach(el=>el.addEventListener("click",()=>openHistory(el.dataset.history)));
 }
@@ -103,14 +150,35 @@ async function afterLogin(){try{await loadLeads();$("#userEmail").textContent=cu
 async function init(){if(!SUPABASE_PUBLISHABLE_KEY||SUPABASE_PUBLISHABLE_KEY.startsWith("COLE_AQUI")){showAuth(true);setAuthMessage("Falta configurar a Publishable key no arquivo app.js.");return;}
 supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 $("#authForm").addEventListener("submit",handleAuth);
-$("#leadForm").addEventListener("submit",async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());if(leads.some(x=>x.name.toLowerCase()===data.name.trim().toLowerCase()&&x.city.toLowerCase()===data.city.trim().toLowerCase())){toast("Esse estabelecimento já está cadastrado nesta cidade.");return;}try{await saveLead(data);e.currentTarget.reset();toast("Contratante salvo no banco de dados.");navigate("leads");}catch(err){toast("Erro ao salvar: "+err.message);}});
+$("#leadForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const form=e.currentTarget;
+const data=Object.fromEntries(new FormData(form).entries());
+const duplicate=leads.some(x=>x.id!==editingLeadId&&x.name.trim().toLowerCase()===data.name.trim().toLowerCase()&&x.city.trim().toLowerCase()===data.city.trim().toLowerCase());
+if(duplicate){toast("Esse estabelecimento já está cadastrado nesta cidade.");return;}
+const submit=$("#leadSubmitBtn");submit.disabled=true;
+try{
+if(editingLeadId){
+await updateLeadRecord(editingLeadId,data);
+editingLeadId=null;form.reset();setLeadFormMode(false);
+toast("Contratante atualizado no banco de dados.");
+}else{
+await saveLead(data);
+form.reset();toast("Contratante salvo no banco de dados.");
+}
+navigate("leads");
+}catch(err){toast("Erro ao salvar: "+err.message);}
+finally{submit.disabled=false;}
+});
+$("#leadResetBtn").addEventListener("click",()=>{editingLeadId=null;setLeadFormMode(false);});
+$("#leadCancelEditBtn").addEventListener("click",cancelLeadEdit);
 $("#leadSearch").addEventListener("input",renderLeads);$("#stageFilter").addEventListener("change",renderLeads);
 $("#interactionForm").addEventListener("submit",submitInteraction);
 $("#saveFollowUpBtn").addEventListener("click",async()=>{try{await saveFollowUp();}catch(error){toast("Não foi possível salvar o retorno: "+error.message);}});
 $("#closeInteractionModal").addEventListener("click",closeHistory);
 $("#interactionModal").addEventListener("click",event=>{if(event.target.dataset.close==="true")closeHistory();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("#interactionModal").hidden)closeHistory();});
-$$("[data-view]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.view)));$$("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
+$("[data-view]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.view==="prospecting"){startNewLead();}else{navigate(b.dataset.view);}}));$("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.go==="prospecting"){startNewLead();}else{navigate(b.dataset.go);}}));
 $("#signOutBtn").addEventListener("click",async()=>{await supabaseClient.auth.signOut();currentUser=null;leads=[];showAuth(true);});
 const {data:{session}}=await supabaseClient.auth.getSession();if(session){currentUser=session.user;await afterLogin();}else showAuth(true);
 supabaseClient.auth.onAuthStateChange(async(_event,session)=>{if(session&&!currentUser){currentUser=session.user;await afterLogin();}else if(!session){currentUser=null;leads=[];showAuth(true);}});
