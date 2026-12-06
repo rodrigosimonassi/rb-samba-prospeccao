@@ -84,7 +84,7 @@ toast("Edição cancelada.");
 }
 async function updateLead(id,patch){const {error}=await supabaseClient.from("leads").update(patch).eq("id",id);if(error)throw error;const item=leads.find(x=>x.id===id);if(item)Object.assign(item,patch);render();}
 async function deleteLead(id){const {error}=await supabaseClient.from("leads").delete().eq("id",id);if(error)throw error;leads=leads.filter(x=>x.id!==id);render();}
-function navigate(view){$(".view").forEach(x=>x.classList.remove("active"));$("#"+view+"View").classList.add("active");$(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("#pageTitle").textContent=({dashboard:"Visão geral",leads:"Contratantes",pipeline:"Negociações",partnerships:"Parcerias recorrentes",prospecting:"Novo contratante"})[view];if(view==="leads")renderLeads();if(view==="pipeline")renderPipeline();if(view==="partnerships")renderPartnerships();window.scrollTo(0,0)}
+function navigate(view){$$(".view").forEach(x=>x.classList.remove("active"));$("#"+view+"View").classList.add("active");$$(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("#pageTitle").textContent=({dashboard:"Visão geral",leads:"Contratantes",pipeline:"Negociações",partnerships:"Parcerias recorrentes",prospecting:"Novo contratante"})[view];if(view==="leads")renderLeads();if(view==="pipeline")renderPipeline();if(view==="partnerships")renderPartnerships();window.scrollTo(0,0)}
 function render(){
 const count=s=>leads.filter(x=>x.stage===s).length;
 $("#statLeads").textContent=leads.length;
