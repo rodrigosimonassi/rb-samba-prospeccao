@@ -11,6 +11,24 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <section id="authGate" class="auth-gate" hidden>
+    <div class="auth-card">
+      <div class="brand-mark">RB</div>
+      <p class="eyebrow">R.B SAMBA</p>
+      <h1>Central de Prospecção</h1>
+      <p class="auth-intro">Entre para acessar seus contratantes e negociações.</p>
+      <form id="authForm">
+        <label class="auth-option"><input type="radio" name="authMode" value="signin" checked> Entrar</label>
+        <label class="auth-option"><input type="radio" name="authMode" value="signup"> Criar conta</label>
+        <label for="authEmail">E-mail</label><input id="authEmail" type="email" required autocomplete="email" placeholder="seu@email.com">
+        <label for="authPassword">Senha</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
+        <button id="authSubmit" type="submit">Continuar</button>
+        <p id="authMessage" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <div id="appShell" hidden>
+
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
@@ -99,6 +117,9 @@
     </main>
   </div>
   <div id="toast" class="toast" role="status"></div>
+  <div class="session-bar"><span id="userEmail"></span><button id="signOutBtn" type="button">Sair</button></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
