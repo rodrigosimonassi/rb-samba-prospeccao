@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <section id="authGate" class="auth-gate" hidden>
@@ -94,7 +94,7 @@
       </section>
 
       <section id="prospectingView" class="view">
-        <div class="section-toolbar"><div><h2>Novo contratante</h2><p>Registre uma oportunidade encontrada para o R.B Samba.</p></div></div>
+        <div class="section-toolbar"><div><h2 id="prospectingHeading">Novo contratante</h2><p id="prospectingDescription">Registre uma oportunidade encontrada para o R.B Samba.</p></div></div>
         <div class="form-layout">
           <form id="leadForm" class="panel lead-form">
             <div class="form-section-title">INFORMAÇÕES DO ESTABELECIMENTO</div>
@@ -109,7 +109,7 @@
             <label>Etapa atual<select name="stage"><option>Encontrado</option><option>Contato identificado</option><option>Abordagem realizada</option><option>Em negociação</option><option>Proposta enviada</option><option>Show fechado</option><option>Sem interesse</option></select></label>
             <label>Próximo retorno<input name="nextFollowUpAt" type="datetime-local"></label>
             <label>Observações<textarea name="notes" rows="3" placeholder="Como encontrou, estilo da casa, melhor horário para contato…"></textarea></label>
-            <div class="form-actions"><button type="reset" class="secondary">Limpar</button><button class="primary" type="submit">Salvar contratante</button></div>
+            <div class="form-actions"><button id="leadResetBtn" type="reset" class="secondary">Limpar</button><button id="leadCancelEditBtn" type="button" class="secondary" hidden>Cancelar edição</button><button id="leadSubmitBtn" class="primary" type="submit">Salvar contratante</button></div>
           </form>
           <aside class="helper-card"><div class="helper-icon">✦</div><h3>Uma boa oportunidade começa com contexto.</h3><p>Registre detalhes úteis para que a abordagem seja pessoal e relevante.</p><ul><li>Confira se o local recebe samba ou música ao vivo.</li><li>Identifique quem decide a contratação.</li><li>Evite duplicar contatos já cadastrados.</li><li>Registre a data do próximo acompanhamento.</li></ul><div class="notice">Os contratantes, históricos e datas de retorno ficam salvos no banco de dados do R.B Samba. Registre cada contato para manter o acompanhamento organizado.</div></aside>
         </div>
@@ -145,6 +145,6 @@
   <div class="session-bar"><span id="userEmail"></span><button id="signOutBtn" type="button">Sair</button></div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
