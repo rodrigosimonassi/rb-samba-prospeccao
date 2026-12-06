@@ -297,7 +297,20 @@ form.reset();await loadInteractions(activeLeadId);toast("Interação registrada 
 async function handleAuth(e){e.preventDefault();if(busy)return;busy=true;const btn=$("#authSubmit");btn.disabled=true;const email=$("#authEmail").value.trim(),password=$("#authPassword").value;const mode=$('input[name="authMode"]:checked').value;setAuthMessage("Conectando ao Supabase…");
 try{if(mode==="signup"){const {data,error}=await supabaseClient.auth.signUp({email,password});if(error)throw error;if(data.session){currentUser=data.user;await afterLogin();}else{setAuthMessage("Cadastro iniciado. Confira seu e-mail para confirmar a conta e depois entre.");}}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;await afterLogin();}}
 catch(err){setAuthMessage(err.message||"Não foi possível autenticar.",true);}finally{busy=false;btn.disabled=false;}}
-async function afterLogin(){try{await loadLeads();await loadPartnershipData();$("#userEmail").textContent=currentUser.email||"Conta conectada";showAuth(false);setAuthMessage("");}catch(e){setAuthMessage("Login realizado, mas não foi possível carregar os dados: "+e.message,true);}}
+async function afterLogin(){
+ try{await loadLeads();}
+ catch(e){showAuth(true);setAuthMessage("Login realizado, mas não foi possível carregar os contratantes: "+e.message,true);return;}
+ $("#userEmail").textContent=currentUser.email||"Conta conectada";
+ showAuth(false);
+ setAuthMessage("");
+ try{await loadPartnershipData();}
+ catch(e){
+  console.error("Falha ao carregar as parcerias recorrentes:",e);
+  const list=$("#partnershipList");
+  if(list)list.innerHTML="<div class='panel inline-error'>Não foi possível carregar as parcerias agora. A carteira de contratantes e o histórico continuam disponíveis. ("+esc(e.message)+")</div>";
+  toast("O painel principal abriu, mas a agenda de parcerias não carregou.");
+ }
+}
 async function init(){if(!SUPABASE_PUBLISHABLE_KEY||SUPABASE_PUBLISHABLE_KEY.startsWith("COLE_AQUI")){showAuth(true);setAuthMessage("Falta configurar a Publishable key no arquivo app.js.");return;}
 supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 $("#authForm").addEventListener("submit",handleAuth);
