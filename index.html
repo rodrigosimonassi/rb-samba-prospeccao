@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <section id="authGate" class="auth-gate" hidden>
@@ -43,8 +43,8 @@
         <button class="nav-item" data-view="prospecting"><span>⌕</span> Nova prospecção</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="connection"><i></i><span>Modo demonstração</span></div>
-        <small>Etapa 1 · Protótipo local</small>
+        <div class="connection connected"><i></i><span>Supabase conectado</span></div>
+        <small>Dados salvos na nuvem</small>
       </div>
     </aside>
 
@@ -84,7 +84,7 @@
       <section id="leadsView" class="view">
         <div class="section-toolbar"><div><h2>Carteira de contratantes</h2><p>Todos os estabelecimentos e produtores cadastrados.</p></div><button class="primary" data-go="prospecting">＋ Novo contratante</button></div>
         <div class="panel"><div class="filters"><input id="leadSearch" placeholder="Buscar por nome, cidade ou responsável…"><select id="stageFilter"><option value="">Todas as etapas</option><option>Encontrado</option><option>Contato identificado</option><option>Abordagem realizada</option><option>Em negociação</option><option>Proposta enviada</option><option>Show fechado</option><option>Sem interesse</option></select></div>
-          <div class="table-wrap"><table><thead><tr><th>ESTABELECIMENTO</th><th>CIDADE</th><th>PERFIL</th><th>ETAPA</th><th>WHATSAPP / INSTAGRAM</th><th></th></tr></thead><tbody id="leadsTable"><tr><td colspan="6" class="empty-cell">Sua carteira está vazia. Cadastre o primeiro contratante.</td></tr></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>ESTABELECIMENTO</th><th>CIDADE</th><th>PERFIL</th><th>ETAPA</th><th>WHATSAPP / INSTAGRAM</th><th>HISTÓRICO</th><th></th></tr></thead><tbody id="leadsTable"><tr><td colspan="6" class="empty-cell">Sua carteira está vazia. Cadastre o primeiro contratante.</td></tr></tbody></table></div>
         </div>
       </section>
 
@@ -107,19 +107,44 @@
             <label>Site / link<input name="website" type="url" placeholder="https://"></label>
             <div class="form-section-title">ACOMPANHAMENTO</div>
             <label>Etapa atual<select name="stage"><option>Encontrado</option><option>Contato identificado</option><option>Abordagem realizada</option><option>Em negociação</option><option>Proposta enviada</option><option>Show fechado</option><option>Sem interesse</option></select></label>
+            <label>Próximo retorno<input name="nextFollowUpAt" type="datetime-local"></label>
             <label>Observações<textarea name="notes" rows="3" placeholder="Como encontrou, estilo da casa, melhor horário para contato…"></textarea></label>
             <div class="form-actions"><button type="reset" class="secondary">Limpar</button><button class="primary" type="submit">Salvar contratante</button></div>
           </form>
-          <aside class="helper-card"><div class="helper-icon">✦</div><h3>Uma boa oportunidade começa com contexto.</h3><p>Registre detalhes úteis para que a abordagem seja pessoal e relevante.</p><ul><li>Confira se o local recebe samba ou música ao vivo.</li><li>Identifique quem decide a contratação.</li><li>Evite duplicar contatos já cadastrados.</li><li>Registre a data do próximo acompanhamento.</li></ul><div class="notice">A pesquisa automática e os envios serão conectados nas próximas etapas. Nesta versão, os dados ficam salvos neste navegador.</div></aside>
+          <aside class="helper-card"><div class="helper-icon">✦</div><h3>Uma boa oportunidade começa com contexto.</h3><p>Registre detalhes úteis para que a abordagem seja pessoal e relevante.</p><ul><li>Confira se o local recebe samba ou música ao vivo.</li><li>Identifique quem decide a contratação.</li><li>Evite duplicar contatos já cadastrados.</li><li>Registre a data do próximo acompanhamento.</li></ul><div class="notice">Os contratantes, históricos e datas de retorno ficam salvos no banco de dados do R.B Samba. Registre cada contato para manter o acompanhamento organizado.</div></aside>
         </div>
       </section>
       <footer>R.B Samba · Central de Prospecção <span>Construído para organizar oportunidades e fechar shows.</span></footer>
     </main>
   </div>
+  <section id="interactionModal" class="modal" hidden aria-labelledby="interactionLeadName" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div><span class="eyebrow">RELACIONAMENTO COMERCIAL</span><h2 id="interactionLeadName">Histórico do contratante</h2><p id="interactionLeadSummary"></p></div>
+        <button id="closeInteractionModal" class="modal-close" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div class="followup-editor">
+        <label for="followUpInput">Próximo retorno</label>
+        <div class="followup-controls"><input id="followUpInput" type="datetime-local"><button id="saveFollowUpBtn" type="button" class="primary">Salvar retorno</button></div>
+      </div>
+      <div class="history-section"><div class="history-title"><h3>Histórico de contatos</h3><span>Mais recentes primeiro</span></div><div id="interactionList" class="interaction-list"></div></div>
+      <form id="interactionForm" class="interaction-form">
+        <h3>Registrar interação</h3>
+        <div class="form-row">
+          <label>Canal<select name="channel" required><option>WhatsApp</option><option>Instagram</option><option>Telefone</option><option>E-mail</option><option>Presencial</option><option>Outro</option></select></label>
+          <label>Tipo<select name="direction" required><option>Enviado</option><option>Recebido</option><option>Nota interna</option></select></label>
+        </div>
+        <label>Mensagem / resumo<textarea name="message" rows="3" placeholder="O que foi conversado? Qual proposta foi apresentada?"></textarea></label>
+        <label>Resultado / próximo passo<input name="outcome" placeholder="Ex.: pediu para retornar na próxima semana"></label>
+        <div class="form-actions"><button class="primary" type="submit">Registrar no histórico</button></div>
+      </form>
+    </div>
+  </section>
   <div id="toast" class="toast" role="status"></div>
   <div class="session-bar"><span id="userEmail"></span><button id="signOutBtn" type="button">Sair</button></div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
