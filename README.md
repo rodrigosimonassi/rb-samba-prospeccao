@@ -1,20 +1,32 @@
 # R.B Samba — Central de Prospecção
 
-Versão com autenticação Supabase e persistência online.
+Aplicação web com autenticação Supabase, carteira de contratantes, funil comercial, histórico de interações e próximos retornos.
 
-## Configuração antes do deploy
+## Funcionalidades
 
-1. Abra `app.js`.
-2. Substitua `COLE_AQUI_SUA_PUBLISHABLE_KEY` pela Publishable key do projeto Supabase.
-3. Não use Secret key nem service_role no navegador.
-4. No Supabase, confirme que o script `supabase/schema.sql` foi executado e que RLS está habilitado nas tabelas `leads` e `interactions`.
-5. No Supabase Authentication, configure o provedor de e-mail. Para teste, pode desativar temporariamente a confirmação de e-mail em Authentication > Providers > Email; para produção, mantenha confirmação e configure SMTP.
-6. Publique os arquivos na raiz do repositório GitHub conectado ao Netlify.
+- Acesso por conta individual do Supabase Auth.
+- Cadastro, listagem, atualização de etapa e exclusão de contratantes.
+- Histórico por contratante: canal, direção, mensagem/resumo, resultado e data.
+- Agendamento do próximo retorno por contratante.
+- Painel com funil comercial e próximos retornos.
+- Políticas RLS vinculando contratantes e interações ao usuário autenticado.
+
+## Configuração
+
+1. A aplicação usa a URL do projeto Supabase e uma Publishable key em `app.js`.
+2. Nunca coloque uma Secret key ou `service_role` no navegador.
+3. No Supabase, mantenha RLS ativo em `public.leads` e `public.interactions`.
+4. O site usa a URL de produção cadastrada em Authentication > URL Configuration para confirmação de e-mail.
+5. O Netlify publica os arquivos da branch principal do GitHub.
+
+## Modelo de dados
+
+- `leads`: dados do contratante, etapa comercial, observações e `next_follow_up_at`.
+- `interactions`: histórico vinculado a `lead_id` e `user_id`.
+- Cada interação precisa pertencer ao usuário autenticado e a um contratante desse mesmo usuário.
 
 ## Observações
 
-- O usuário precisa criar uma conta ou entrar pela tela inicial.
-- As políticas RLS vinculam os registros ao usuário autenticado.
-- A Publishable key é destinada ao frontend; nunca exponha Secret/service_role.
-- Os dados antigos que estavam apenas no localStorage não são migrados automaticamente. Cadastre novamente os contatos de teste depois de conectar.
-- Esta etapa conecta cadastro, listagem, alteração de etapa e exclusão à tabela `leads`. O histórico de `interactions`, automações, pesquisa de contratantes e IA serão etapas posteriores.
+- Contatos que existiam somente no antigo protótipo/localStorage não são migrados automaticamente.
+- O histórico de interações é salvo diretamente no Supabase.
+- Integrações de pesquisa automática, envio de mensagens e automações ainda não fazem parte desta etapa.
