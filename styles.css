@@ -42,3 +42,8 @@
 .interaction-form label textarea{resize:vertical}
 .inline-error{color:#ff9b9b;font-size:12px;padding:16px}
 @media(max-width:700px){.modal{padding:8px}.modal-panel{padding:17px;max-height:96vh}.followup-controls{flex-direction:column}.followup-controls input{max-width:none}.followup-controls .primary{width:100%}.interaction-meta{flex-direction:column;gap:4px}.follow-item{align-items:flex-start;flex-direction:column}}
+
+/* Ações da carteira de contratantes */
+.lead-row-actions{display:flex;align-items:center;gap:12px}
+.danger-text{color:#d98282}
+.lead-form button:disabled{opacity:.6;cursor:wait}
