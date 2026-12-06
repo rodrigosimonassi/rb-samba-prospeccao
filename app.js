@@ -183,12 +183,12 @@ function renderPartnerships(){
    "<div class='partnership-agenda'><h4>Próximas apresentações</h4>"+(upcoming.length?rows(upcoming):"<p class='empty-state'>Nenhuma apresentação futura agendada.</p>")+"</div>"+
    (history.length?"<div class='partnership-agenda partnership-history'><h4>Histórico recente</h4>"+rows(history)+"</div>":"")+"</article>";
  }).join("");
- $("[data-edit-partnership]").forEach(button=>button.addEventListener("click",()=>openPartnershipForm(button.dataset.editPartnership)));
- $("[data-partnership-status]").forEach(select=>select.addEventListener("change",async()=>{
+ $$("[data-edit-partnership]").forEach(button=>button.addEventListener("click",()=>openPartnershipForm(button.dataset.editPartnership)));
+ $$("[data-partnership-status]").forEach(select=>select.addEventListener("change",async()=>{
   try{await updatePartnershipStatus(select.dataset.partnershipStatus,select.value);}
   catch(error){toast("Não foi possível alterar a parceria: "+error.message);renderPartnerships();}
  }));
- $("[data-event-status]").forEach(button=>button.addEventListener("click",async()=>{
+ $$("[data-event-status]").forEach(button=>button.addEventListener("click",async()=>{
   try{await updatePartnershipEventStatus(button.dataset.eventId,button.dataset.eventStatus);}
   catch(error){toast("Não foi possível atualizar a apresentação: "+error.message);}
  }));
