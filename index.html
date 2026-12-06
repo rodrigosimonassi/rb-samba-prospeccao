@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <section id="authGate" class="auth-gate" hidden>
@@ -40,7 +40,6 @@
         <button class="nav-item active" data-view="dashboard"><span>▦</span> Visão geral</button>
         <button class="nav-item" data-view="leads"><span>◎</span> Contratantes <b id="navLeadCount">0</b></button>
         <button class="nav-item" data-view="pipeline"><span>⇢</span> Negociações</button>
-        <button class="nav-item" data-view="partnerships"><span>♧</span> Parcerias</button>
         <button class="nav-item" data-view="prospecting"><span>⌕</span> Nova prospecção</button>
       </nav>
       <div class="sidebar-bottom">
@@ -66,7 +65,6 @@
           <article class="stat-card"><span>PROPOSTAS ENVIADAS</span><strong id="statProposal">0</strong><small>Aguardando retorno</small></article>
           <article class="stat-card highlight"><span>SHOWS FECHADOS</span><strong id="statWon">0</strong><small>Contratações confirmadas</small></article>
         </div>
-        <article class="panel dashboard-shows-panel"><div class="panel-heading"><div><h3>Agenda de apresentações</h3><p>Próximos compromissos das parcerias</p></div><button class="text-button" data-go="partnerships">Ver parcerias →</button></div><div id="dashboardShows" class="dashboard-shows empty-state">Nenhuma apresentação recorrente agendada.</div></article>
         <div class="content-grid">
           <article class="panel">
             <div class="panel-heading"><div><h3>Funil comercial</h3><p>Acompanhe a evolução dos contatos</p></div><button class="text-button" data-go="pipeline">Ver negociações →</button></div>
@@ -95,15 +93,6 @@
         <div id="pipelineBoard" class="pipeline-board"></div>
       </section>
 
-      <section id="partnershipsView" class="view">
-        <div class="section-toolbar"><div><h2>Parcerias recorrentes</h2><p>Controle as datas mensais reservadas e o histórico de apresentações.</p></div><button id="newPartnershipBtn" type="button" class="primary">＋ Nova parceria</button></div>
-        <div class="stats-grid partnership-stats">
-          <article class="stat-card"><span>PARCERIAS ATIVAS</span><strong id="partnershipActiveCount">0</strong><small>Estabelecimentos com recorrência</small></article>
-          <article class="stat-card"><span>PRÓXIMA APRESENTAÇÃO</span><strong id="partnershipNextDate">—</strong><small>Próximo compromisso agendado</small></article>
-          <article class="stat-card highlight"><span>VALOR MENSAL PREVISTO</span><strong id="partnershipMonthlyValue">R$ 0,00</strong><small>Soma das parcerias ativas</small></article>
-        </div>
-        <div id="partnershipList" class="partnership-list"><div class="panel empty-state">Carregando parcerias…</div></div>
-      </section>
       <section id="prospectingView" class="view">
         <div class="section-toolbar"><div><h2 id="prospectingHeading">Novo contratante</h2><p id="prospectingDescription">Registre uma oportunidade encontrada para o R.B Samba.</p></div></div>
         <div class="form-layout">
@@ -128,20 +117,6 @@
       <footer>R.B Samba · Central de Prospecção <span>Construído para organizar oportunidades e fechar shows.</span></footer>
     </main>
   </div>
-  <section id="partnershipModal" class="modal" hidden aria-labelledby="partnershipModalTitle" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" data-close-partnership="true"></div>
-    <div class="modal-panel partnership-modal-panel">
-      <div class="modal-header"><div><span class="eyebrow">RELACIONAMENTO COMERCIAL</span><h2 id="partnershipModalTitle">Nova parceria recorrente</h2><p>Defina o compromisso mensal e a agenda automática das apresentações.</p></div><button id="closePartnershipModal" class="modal-close" type="button" aria-label="Fechar">×</button></div>
-      <form id="partnershipForm" class="partnership-form">
-        <label>Contratante *<select id="partnershipLeadSelect" name="leadId" required><option value="">Selecione o contratante</option></select></label>
-        <div class="form-row"><label>Início da parceria *<input name="startDate" type="date" required></label><label>Dia reservado em cada mês *<input name="dayOfMonth" type="number" min="1" max="31" required></label></div>
-        <div class="form-row"><label>Horário previsto<input name="showTime" type="time"></label><label>Valor mensal combinado (R$) *<input name="monthlyValue" type="number" min="0" step="0.01" required placeholder="Ex.: 1500,00"></label></div>
-        <label>Observações<textarea name="notes" rows="3" placeholder="Condições combinadas, formação, detalhes do acordo…"></textarea></label>
-        <div class="form-actions"><button id="partnershipSubmitBtn" class="primary" type="submit">Salvar parceria</button></div>
-      </form>
-      <p class="partnership-modal-note">O sistema cria os próximos sete meses de compromissos. Nos meses com menos dias, usa o último dia do mês. Cada apresentação poderá ser marcada como realizada ou cancelada.</p>
-    </div>
-  </section>
   <section id="interactionModal" class="modal" hidden aria-labelledby="interactionLeadName" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close="true"></div>
     <div class="modal-panel">
@@ -170,6 +145,6 @@
   <div class="session-bar"><span id="userEmail"></span><button id="signOutBtn" type="button">Sair</button></div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
